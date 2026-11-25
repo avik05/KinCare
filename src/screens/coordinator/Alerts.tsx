@@ -158,7 +158,7 @@ function AssignDetail({ a, onDone }: { a: any; onDone: () => void }) {
     return cgs.map(c => ({ ...c, busy: busyIds.has(c.id), dist: Math.abs(Number(c.pin_code) - pin) }))
       .filter(c => c.dist < 200).sort((x, y) => Number(x.busy) - Number(y.busy) || x.dist - y.dist);
   }, [a.id], 0);
-  const options = [1, 2, 3, 4].map(h => { const d = new Date(Date.now() + h * 3600e3); d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15, 0, 0); return d; })
+  const options = [1, 2, 3, 4].map(h => { const d = new Date(Date.now() + h * 3600e3); d.setMinutes(Math.floor(d.getMinutes() / 15) * 15, 0, 0); return d; })
     .filter(d => !a.due_by || d.getTime() <= new Date(a.due_by).getTime() + 15 * 60000);
   const [arrive, setArrive] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
