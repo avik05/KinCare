@@ -1,5 +1,6 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
+import { createPortal } from 'react-dom';
 
 export function BrandMark({ size = 32, on }: { size?: number; on?: 'dark' }) {
   return (
@@ -87,11 +88,12 @@ export function DoorPhoto() {
 }
 
 type Tag = { icon: string; text: string; href?: string };
-export function ProofCard({ img, tags, children }: { img: ReactNode; tags: Tag[]; children?: ReactNode }) {
+export function ProofCard({ img, tags, children, onOpen, openLabel }: { img: ReactNode; tags: Tag[]; children?: ReactNode; onOpen?: () => void; openLabel?: string }) {
   return (
     <figure className="proof" style={{ margin: 0 }}>
       <div className="proof-img">
         {img}
+        {onOpen && <button type="button" className="proof-open" onClick={onOpen} aria-label={openLabel || 'Open the full photo'}><span className="po-hint"><Icon name="search" size="sm" />View photo</span></button>}
         <div className="proof-tags">
           {tags.map(t => t.href
             ? <a key={t.text} href={t.href} target="_blank" rel="noreferrer"><Icon name={t.icon} size="sm" />{t.text}</a>
@@ -151,3 +153,26 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 export const useToast = () => useContext(ToastCtx);
+
+/** Full-screen view of a photo. Closes on Esc, the close button or a click outside the picture. */
+export function Lightbox({ open, onClose, children, caption }: { open: boolean; onClose: () => void; children: ReactNode; caption?: ReactNode }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.activeElement as HTMLElement | null;
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', key);
+    const ov = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    return () => { document.removeEventListener('keydown', key); document.body.style.overflow = ov; prev?.focus?.(); };
+  }, [open]);
+  if (!open) return null;
+  return createPortal(
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label="Door photo" onClick={onClose}>
+      <button ref={closeRef} type="button" className="lb-close" onClick={onClose} aria-label="Close photo"><Icon name="x" /></button>
+      <figure className="lb-fig" onClick={e => e.stopPropagation()}>
+        <div className="lb-img">{children}</div>
+        {caption && <figcaption className="lb-cap">{caption}</figcaption>}
+      </figure>
+    </div>, document.body);
+}

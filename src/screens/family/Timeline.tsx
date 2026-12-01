@@ -5,7 +5,7 @@ import { photoUrl, q, supabase } from '../../lib/supabase';
 import { useLive } from '../../lib/hooks';
 import { dayLabel, firstName, istDateOf, parentLabel, relDay, time, todayIST } from '../../lib/format';
 import Icon, { taskIcon } from '../../components/Icon';
-import { DoorPhoto, Empty, ErrorBox, ProofCard } from '../../components/ui';
+import { DoorPhoto, Empty, ErrorBox, Lightbox, ProofCard } from '../../components/ui';
 import { Screen, ScreenLoading } from '../../components/layout';
 
 type Ev = { key: string; at: string; kind: 'major' | 'small' | 'bad' | 'pending'; title: string; icon: string; body?: string; photo?: { path: string; acc?: number; lat?: number; lng?: number }; reading?: any };
@@ -67,11 +67,16 @@ function Photo({ path, at, acc, lat, lng }: { path: string; at: string; acc?: nu
   useEffect(() => { if (path !== 'sample') photoUrl(path).then(u => (u ? setUrl(u) : setFailed(true))); }, [path]);
   const tags: { icon: string; text: string; href?: string }[] = [{ icon: 'clock', text: time(at) }];
   if (acc != null) tags.push({ icon: 'pin', text: `Within ${Math.round(acc)} m` });
+  const [open, setOpen] = useState(false);
   const img = path === 'sample' ? <DoorPhoto />
     : url ? <img src={url} alt={`Door photo taken at check-in, ${time(at)}`} loading="lazy" />
     : <div className="sk" style={{ position: 'absolute', inset: 0, borderRadius: 0, animation: failed ? 'none' : undefined }} />;
   return <>
-    <ProofCard img={img} tags={tags} />
+    <ProofCard img={img} tags={tags} onOpen={path === 'sample' || url ? () => setOpen(true) : undefined} openLabel={`Open the full door photo from ${time(at)}`} />
+    <Lightbox open={open} onClose={() => setOpen(false)}
+      caption={<><b>Door photo at check-in</b><span>{time(at)}{acc != null ? `, location accurate to ${Math.round(acc)} m` : ''}</span></>}>
+      {path === 'sample' ? <DoorPhoto /> : url && <img src={url} alt={`Door photo taken at check-in, ${time(at)}`} />}
+    </Lightbox>
     {lat != null && lng != null && <MiniMap lat={lat} lng={lng} acc={acc} label={`Checked in here, ${time(at)}${acc != null ? `, within ${Math.round(acc)} m` : ''}`} />}
   </>;
 }
