@@ -9,6 +9,7 @@ import Landing from './screens/landing/Landing';
 import { BookingProvider } from './screens/family/booking';
 import FamilyHome from './screens/family/Home';
 import AddParent from './screens/family/AddParent';
+import { Bookings, BookingSchedule } from './screens/family/Schedule';
 import BookSetup from './screens/family/BookSetup';
 import BookList from './screens/family/BookList';
 import CaregiverProfile from './screens/family/CaregiverProfile';
@@ -70,6 +71,8 @@ export default function App() {
         <Route index element={<FamilyHome />} />
         <Route path="add-parent" element={<AddParent />} />
         <Route path="parent/:id/edit" element={<AddParent key="edit" />} />
+        <Route path="bookings" element={<Bookings />} />
+        <Route path="booking/:id" element={<BookingSchedule />} />
         <Route path="book" element={<BookSetup />} />
         <Route path="book/caregivers" element={<BookList />} />
         <Route path="book/caregiver/:id" element={<CaregiverProfile />} />

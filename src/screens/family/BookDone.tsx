@@ -23,7 +23,7 @@ export default function BookDone() {
   return (
     <Screen title="Booking confirmed" back="/f" backLabel="Home"
       footer={<div className="row" style={{ gap: 8 }}>
-        <Link className="btn secondary" style={{ flex: 1 }} to={`/f/timeline/${b.parent_id}`}>See visits</Link>
+        <Link className="btn secondary" style={{ flex: 1 }} to={`/f/booking/${bookingId}`}>See schedule</Link>
         <Link className="btn" style={{ flex: 1 }} to="/f">Go to home</Link>
       </div>}>
       <div className="stack-lg">

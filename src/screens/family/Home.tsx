@@ -100,6 +100,7 @@ export default function FamilyHome() {
                         {p.id === parent.id && <Pill tone="brand">Showing</Pill>}
                       </button>
                     ))}
+                    <Link className="li" to="/f/bookings"><span className="av sm grey"><Icon name="cal" size="sm" /></span><span className="li-t"><b>All bookings</b><span>Schedules, past and upcoming, and cancelling</span></span><Icon name="chev" size="sm" className="ic-sm chev" /></Link>
                     <Link className="li" to="/f/add-parent"><span className="av sm grey"><Icon name="plus" size="sm" /></span><span className="li-t"><b>Add a parent</b><span>Profile, care needs and consent</span></span><Icon name="chev" size="sm" className="ic-sm chev" /></Link>
                   </div>
                 </section>
@@ -199,6 +200,7 @@ function BlockPanel({ parent, data }: { parent: any; data: Data }) {
         <div className="row">
           <Avatar text={b.caregiver?.initials || '?'} tone="brand" />
           <div className="grow"><b className="strong">{b.caregiver?.name}</b><div className="t-sm muted">{b.shift_hours}-hour shifts, {shortDate(b.start_date)} to {shortDate(b.end_date)}</div></div>
+          <Link className="btn secondary sm" to={`/f/booking/${b.id}`}>Schedule</Link>
         </div>
         <div className="block-days" role="list" aria-label="Days in this block">
           {days.map(d => {
