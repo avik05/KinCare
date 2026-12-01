@@ -158,8 +158,11 @@ function AssignDetail({ a, onDone }: { a: any; onDone: () => void }) {
     return cgs.map(c => ({ ...c, busy: busyIds.has(c.id), dist: Math.abs(Number(c.pin_code) - pin) }))
       .filter(c => c.dist < 200).sort((x, y) => Number(x.busy) - Number(y.busy) || x.dist - y.dist);
   }, [a.id], 0);
-  const options = [1, 2, 3, 4].map(h => { const d = new Date(Date.now() + h * 3600e3); d.setMinutes(Math.floor(d.getMinutes() / 15) * 15, 0, 0); return d; })
-    .filter(d => !a.due_by || d.getTime() <= new Date(a.due_by).getTime() + 15 * 60000);
+  const slots = [1, 2, 3, 4].map(h => { const d = new Date(Date.now() + h * 3600e3); d.setMinutes(Math.floor(d.getMinutes() / 15) * 15, 0, 0); return d; });
+  const inTime = slots.filter(d => !a.due_by || d.getTime() <= new Date(a.due_by).getTime() + 15 * 60000);
+  // Past the 4-hour deadline: still offer the earliest slot so the parent gets cover, and say so.
+  const late = inTime.length === 0;
+  const options = late ? slots.slice(0, 1) : inTime;
   const [arrive, setArrive] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -192,6 +195,7 @@ function AssignDetail({ a, onDone }: { a: any; onDone: () => void }) {
 
       <section className="section" aria-labelledby="arr-h">
         <div className="sec-head"><h2 id="arr-h">Replacement arrives by</h2></div>
+        {late && <div className="callout warn" style={{ marginBottom: 10 }}><Icon name="clock" /><div>The 4-hour deadline has passed. Send someone at the earliest time and call the family.</div></div>}
         <div className="seg" role="radiogroup" aria-labelledby="arr-h">
           {options.map((d, i) => <button key={i} role="radio" aria-checked={arrive === i} onClick={() => setArrive(i)}>{time(d)}</button>)}
         </div>

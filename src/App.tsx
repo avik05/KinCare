@@ -69,6 +69,7 @@ export default function App() {
       <Route path="/f/*" element={<Guard role="family"><BookingProvider><Routes>
         <Route index element={<FamilyHome />} />
         <Route path="add-parent" element={<AddParent />} />
+        <Route path="parent/:id/edit" element={<AddParent key="edit" />} />
         <Route path="book" element={<BookSetup />} />
         <Route path="book/caregivers" element={<BookList />} />
         <Route path="book/caregiver/:id" element={<CaregiverProfile />} />

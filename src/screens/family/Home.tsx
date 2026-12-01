@@ -23,8 +23,9 @@ export function parentStatus(parentId: string, data: Data): Status {
   const rep = todays.find(s => s.replacement_of && ['scheduled', 'checked_in', 'completed'].includes(s.status));
   const shift = todays.find(s => s.status === 'checked_in') || rep || todays.find(s => s.status === 'scheduled') || todays.find(s => s.status === 'completed') || todays.find(s => s.status === 'missed');
   const visit = shift && data.visits.find(v => v.shift_id === shift.id);
-  const cg = firstName(shift?.caregiver?.name || 'The caregiver');
-  const missedCg = firstName(todays.find(s => s.id === ns?.shift_id)?.caregiver?.name || 'The caregiver');
+  const cg = shift?.caregiver?.name ? firstName(shift.caregiver.name) : 'Your caregiver';
+  const missedName = data.shifts.find(s => s.id === ns?.shift_id)?.caregiver?.name;
+  const missedCg = missedName ? firstName(missedName) : 'Your caregiver';
   if (sos) return { tone: 'bad', live: true, head: `SOS pressed at ${time(sos.raised_at)}`, sub: 'Your coordinator is calling now. This page updates when it is handled.', shift, visit };
   if (esc) return { tone: 'bad', live: true, head: 'The replacement has not arrived either', sub: 'Escalated to the Care Operations head, who is arranging a senior caregiver.', shift, visit };
   if (ns) return { tone: 'bad', live: true, head: `${missedCg} has not checked in`, sub: 'KinCare is assigning a verified replacement. You do not need to call anyone.', shift, visit };
@@ -127,6 +128,7 @@ function StatusPanel({ parent, data }: { parent: any; data: Data }) {
           <div className="s-name">{parentLabel(parent) === parent.name ? parent.name : `${parentLabel(parent)} (${parent.name})`}</div>
           <div className="s-meta">{parent.age}, {area(parent.address)} {parent.pin_code}</div>
         </div>
+        <Link className="btn secondary sm" to={`/f/parent/${parent.id}/edit`} aria-label={`Edit ${parentLabel(parent)}’s details`}>Edit</Link>
       </div>
       <div className={'status-now ' + st.tone} role="status" aria-live="polite">
         <span className={'beacon' + (st.live ? ' live' : '')} />

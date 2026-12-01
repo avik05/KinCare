@@ -70,7 +70,7 @@ export default function Account() {
             <div className="kv"><span>The caregiver on shift</span><span>Only during the shift</span></div>
             <div className="kv"><span>Anyone else</span><span>Never</span></div>
           </div>
-          {parents?.map(p => <p key={p.id} className="note" style={{ padding: '0 2px' }}><Icon name="check" size="sm" /><span>Consent for {p.name} recorded on {shortDate(p.consent_at)}.</span></p>)}
+          {parents?.map(p => <p key={p.id} className="note" style={{ padding: '0 2px' }}><Icon name="check" size="sm" /><span>Consent for {p.name} recorded on {shortDate(p.consent_at)}. <Link to={`/f/parent/${p.id}/edit`}>Edit details</Link></span></p>)}
         </section>
 
         <section className="section" aria-labelledby="soon-h">
