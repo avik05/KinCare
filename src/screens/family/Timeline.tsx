@@ -1,3 +1,4 @@
+import MiniMap from '../../components/MiniMap';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { photoUrl, q, supabase } from '../../lib/supabase';
@@ -66,11 +67,13 @@ function Photo({ path, at, acc, lat, lng }: { path: string; at: string; acc?: nu
   useEffect(() => { if (path !== 'sample') photoUrl(path).then(u => (u ? setUrl(u) : setFailed(true))); }, [path]);
   const tags: { icon: string; text: string; href?: string }[] = [{ icon: 'clock', text: time(at) }];
   if (acc != null) tags.push({ icon: 'pin', text: `Within ${Math.round(acc)} m` });
-  if (lat != null) tags.push({ icon: 'map', text: 'Open map', href: `https://www.google.com/maps?q=${lat},${lng}` });
   const img = path === 'sample' ? <DoorPhoto />
     : url ? <img src={url} alt={`Door photo taken at check-in, ${time(at)}`} loading="lazy" />
     : <div className="sk" style={{ position: 'absolute', inset: 0, borderRadius: 0, animation: failed ? 'none' : undefined }} />;
-  return <ProofCard img={img} tags={tags} />;
+  return <>
+    <ProofCard img={img} tags={tags} />
+    {lat != null && lng != null && <MiniMap lat={lat} lng={lng} acc={acc} label={`Checked in here, ${time(at)}${acc != null ? `, within ${Math.round(acc)} m` : ''}`} />}
+  </>;
 }
 
 export default function Timeline() {

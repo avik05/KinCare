@@ -683,3 +683,12 @@ a.q:hover{background:var(--inset)}
 body:has(.uat-bar) .app{padding-top:var(--uat-h,64px)}
 body:has(.uat-bar) .topbar{top:var(--uat-h,64px)}
 @media (min-width:960px){ body:has(.uat-bar) .sidebar{top:var(--uat-h,64px)} }
+
+/* Check-in mini map (family Visits) */
+.minimap { display: block; position: relative; height: 168px; margin-top: 10px; border-radius: var(--r-md, 14px); overflow: hidden; border: 1px solid var(--line); background: #E8ECE9; text-decoration: none; }
+.mm-tiles { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.mm-tiles img { position: absolute; width: 256px; height: 256px; max-width: none; user-select: none; filter: saturate(0.75); }
+.mm-ring { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(30, 77, 58, 0.16); border: 2px solid rgba(30, 77, 58, 0.55); }
+.mm-pin { position: absolute; left: 0; top: 0; width: 18px; height: 18px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--brand, #1E4D3A); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+.mm-label { position: absolute; left: 10px; top: 10px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); }
+.mm-attr { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: #444; background: rgba(255, 255, 255, 0.8); padding: 1px 5px; border-radius: 4px; }
