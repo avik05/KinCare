@@ -692,3 +692,19 @@ body:has(.uat-bar) .topbar{top:var(--uat-h,64px)}
 .mm-pin { position: absolute; left: 0; top: 0; width: 18px; height: 18px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--brand, #1E4D3A); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
 .mm-label { position: absolute; left: 10px; top: 10px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); }
 .mm-attr { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: #444; background: rgba(255, 255, 255, 0.8); padding: 1px 5px; border-radius: 4px; }
+
+/* Final polish */
+::selection{background:var(--brand-tint);color:var(--ink)}
+p,.fd,.t-sm,.hint,.note span{text-wrap:pretty}
+.content{animation:screenIn .22s var(--ease) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(4px)}}
+.proof img,.minimap img{animation:fade .3s ease both}
+@media (min-width:960px){
+  html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid var(--bg)}
+  .minimap{transition:box-shadow .15s}.minimap:hover{box-shadow:0 0 0 3px var(--brand-tint)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
