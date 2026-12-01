@@ -8,6 +8,7 @@ import DemoReset from './screens/auth/DemoReset';
 import Landing from './screens/landing/Landing';
 import { BookingProvider } from './screens/family/booking';
 import FamilyHome from './screens/family/Home';
+import Legal from './screens/landing/Legal';
 import AddParent from './screens/family/AddParent';
 import { Bookings, BookingSchedule } from './screens/family/Schedule';
 import BookSetup from './screens/family/BookSetup';
@@ -65,6 +66,7 @@ export default function App() {
       <Route path="/signup" element={<SignUp />} />
       <Route path="/demo" element={<DemoReset />} />
       <Route path="/about" element={<Landing />} />
+      <Route path="/legal" element={<Legal />} />
       <Route path="/try" element={<Try />} />
 
       <Route path="/f/*" element={<Guard role="family"><BookingProvider><Routes>

@@ -4,6 +4,7 @@ import { HOME, useAuth } from '../../lib/auth';
 import Icon from '../../components/Icon';
 import { Avatar, BrandMark, DoorPhoto } from '../../components/ui';
 import { Calculator, CallForm, Simulator } from './parts';
+import Footer from './Footer';
 import './landing.css';
 
 /** The public front page: what KinCare does, for sons and daughters arranging care for a parent in another city. */
@@ -191,7 +192,7 @@ export default function Landing() {
         </section>
 
         {/* privacy */}
-        <section className="lp-sec lp-bg" aria-labelledby="priv-h">
+        <section className="lp-sec lp-bg" id="privacy" aria-labelledby="priv-h">
           <div className="lp-wrap">
             <div className="lp-sec-head">
               <h2 id="priv-h" className="lp-h2">Your parent’s details stay theirs.</h2>
@@ -233,16 +234,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <footer className="lp-foot">
-        <div className="lp-wrap">
-          <Link className="logo" to="/" aria-label="KinCare home"><BrandMark size={28} /><b style={{ fontSize: 17 }}>KinCare</b></Link>
-          <nav aria-label="Footer">
-            <a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a>
-            {signedIn ? <Link to={HOME[profile!.role]}>Open my KinCare</Link> : <><Link to="/login">Sign in</Link><Link to="/signup">Create an account</Link></>}
-          </nav>
-          <p style={{ margin: 0, width: '100%' }}>IT for Managers capstone, GLIM Chennai, Section 4, Group 5.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
