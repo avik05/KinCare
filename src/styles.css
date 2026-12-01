@@ -814,3 +814,48 @@ p,.fd,.t-sm,.hint,.note span{text-wrap:pretty}
 @media (max-width:1200px){.dash-kpis{grid-template-columns:repeat(2,1fr)}.biz{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:960px){.span-4,.span-8{grid-column:span 12}.dash-stats{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.dash-kpis{grid-template-columns:1fr}.dash-stats{grid-template-columns:1fr 1fr;gap:10px}.stat-tile{flex-direction:column;gap:8px;padding:14px}.biz{grid-template-columns:repeat(2,1fr)}.st-t b{font-size:24px}}
+
+/* Sign-in panel doodles */
+.doodles{position:absolute;top:24px;bottom:72px;right:12px;width:calc(100% - 470px);max-width:300px;height:calc(100% - 96px);pointer-events:none;z-index:0}
+.doodles *{vector-effect:non-scaling-stroke}
+@media (max-width:1100px){.doodles{display:none}}
+.auth-side>*:not(.doodles){position:relative;z-index:1}
+.doodles .dd{fill:none;stroke:#CFE3D7;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;stroke-dasharray:1;stroke-dashoffset:1;animation:ddDraw 1.6s var(--ease) forwards;animation-delay:var(--d,0s)}
+.doodles .dd-g .dd{animation-delay:calc(var(--d,0s) + .2s)}
+.doodles .dd.accent{stroke:#E0952A;opacity:.9}
+.doodles .dd.fill-soft{fill:rgba(207,227,215,.08)}
+.doodles .dd.leaf{stroke:#9FD1B3}
+@keyframes ddDraw{to{stroke-dashoffset:0}}
+.doodles .dd-label{fill:#9FC1AF;font-size:15px;font-weight:600;letter-spacing:.02em;opacity:0;animation:ddIn .8s ease forwards;animation-delay:1.4s}
+@keyframes ddIn{to{opacity:1}}
+.doodles .flight{fill:none;stroke:#CFE3D7;stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round;opacity:.45;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-11}}
+.doodles .plane path{fill:#fff;stroke:#16302A;stroke-width:1.2;stroke-linejoin:round}
+.doodles .ping{fill:none;stroke:#E0952A;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:pingOut 2.8s ease-out infinite 1s}
+.doodles .ping.p2{animation-delay:2.4s}
+@keyframes pingOut{0%{opacity:.7;transform:scale(.55)}100%{opacity:0;transform:scale(1.35)}}
+.doodles .hand{stroke:#fff;stroke-width:2.6;stroke-linecap:round;transform-origin:52px 500px}
+.doodles .hand.min{animation:spin 6s linear infinite}.doodles .hand.hr{animation:spin 72s linear infinite}
+.doodles .dot{fill:#E0952A}
+.doodles .spark{fill:#F4D58D;opacity:0;transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.85;transform:scale(1) rotate(45deg)}}
+.doodles .kolam{fill:#F4D58D;opacity:0;animation:ddIn .4s ease forwards}
+.doodles .heart{fill:#E0952A;opacity:.95;transform-box:fill-box;transform-origin:center;animation:beat 1.6s ease-in-out infinite 2s}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(.96)}45%{transform:scale(1.1)}}
+.doodles .pin-drop{animation:pinDrop 4.5s var(--ease) infinite 2.2s;opacity:0}
+.doodles .pin{fill:#fff;stroke:#16302A;stroke-width:1.5}.doodles .pin-hole{fill:#1E4D3A}
+@keyframes pinDrop{0%{opacity:0;transform:translateY(-60px)}12%{opacity:1;transform:translateY(0)}17%{transform:translateY(-10px)}22%{transform:translateY(0)}75%{opacity:1;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(0)}}
+.doodles .steam{fill:none;stroke:#CFE3D7;stroke-width:2;stroke-linecap:round;opacity:0;animation:steam 3s ease-in-out infinite 1.8s}
+.doodles .steam.s2{animation-delay:3.3s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}30%{opacity:.6}100%{opacity:0;transform:translateY(-16px)}}
+.doodles .sway{transform-box:fill-box;transform-origin:bottom center;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+/* cycling visit update next to the card */
+.proof-wrap{position:relative;width:380px;margin-top:52px}
+.auth-side .proof-wrap .proof{margin-top:0}
+.ping-chip{position:absolute;z-index:3;top:-26px;right:-64px;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:14px;padding:9px 14px 9px 10px;box-shadow:0 14px 32px rgba(0,0,0,.25);min-width:220px;animation:chipFloat 4s ease-in-out infinite}
+@keyframes chipFloat{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+.pc-ic{width:28px;height:28px;border-radius:50%;background:var(--ok-tint);color:var(--ok);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.pc-t{display:flex;flex-direction:column;line-height:1.25;animation:chipIn .45s var(--ease) both}
+.pc-t b{font-size:14px;font-weight:600}.pc-t small{font-size:12px;color:var(--ink-3)}
+@keyframes chipIn{from{opacity:0;transform:translateY(8px)}}

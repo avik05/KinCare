@@ -4,6 +4,7 @@ import { supabase, cleanError } from '../../lib/supabase';
 import { HOME, useAuth } from '../../lib/auth';
 import Icon from '../../components/Icon';
 import { Avatar, BrandMark, Btn, DoorPhoto, ErrorBox, ProofCard } from '../../components/ui';
+import { Doodles, PingChip } from './Doodles';
 
 export { BrandMark };
 
@@ -20,14 +21,18 @@ export const DEMO_PW = 'KinCare@2026';
 export function AuthSide() {
   return (
     <aside className="auth-side">
+      <Doodles />
       <Link className="logo" to="/" aria-label="KinCare home"><BrandMark on="dark" /><b>KinCare</b></Link>
       <h2>Know every visit happened.</h2>
       <p className="a-lede">Verified caregivers for your parents in another city. Each visit is checked in at the door with the time, location and a photo, and you are alerted within 30 minutes if no one arrives.</p>
+      <div className="proof-wrap">
+      <PingChip />
       <ProofCard img={<DoorPhoto />} tags={[{ icon: 'clock', text: '8:04 am' }, { icon: 'pin', text: 'Within 12 m of home' }]}>
         <div className="row"><Avatar text="LR" tone="brand" size="sm" />
           <div className="grow"><b style={{ fontWeight: 600 }}>Lakshmi checked in</b><div className="t-sm muted">Amma's home, Adyar, Chennai</div></div>
           <span className="pill ok"><Icon name="check" size="sm" />Verified</span></div>
       </ProofCard>
+      </div>
       <p className="a-foot">IT for Managers capstone, Great Lakes Institute of Management, Chennai. All people and places in the demo are invented.</p>
     </aside>
   );
